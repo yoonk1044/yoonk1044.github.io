@@ -2,414 +2,665 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Kim Seyoon (김세윤) - Professional Portfolio">
-<title>Kim Seyoon | Professional Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kim Seyoon - Researcher in Youth Development and Education">
+  <title>Kim Seyoon | Youth Development & Education</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-:root {
-  --bg: #fafaf8;
-  --text: #252722;
-  --muted: #777b74;
-  --line: #e4e5df;
-  --accent: #315b4c;
-}
+  <style>
+    :root {
+      --bg: #101D30;
+      --surface: #17263B;
+      --surface-light: #1D3049;
+      --text: #F5F7FA;
+      --muted: #B7C6D9;
+      --subtle: #8294AB;
+      --line: rgba(183, 198, 217, 0.18);
+      --accent: #A9BDD6;
+      --max-width: 1120px;
+    }
 
-* { box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Noto Sans KR', sans-serif;
-  line-height: 1.8;
-}
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans KR', sans-serif;
+      line-height: 1.75;
+      word-break: keep-all;
+    }
 
-a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-header {
-  max-width: 1080px;
-  margin: auto;
-  padding: 25px 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
+    .container {
+      width: min(88%, var(--max-width));
+      margin: 0 auto;
+    }
 
-.logo {
-  font: 800 16px 'Manrope', sans-serif;
-  letter-spacing: 1px;
-}
+    /* Navigation */
 
-.logo span { color: var(--accent); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(16, 29, 48, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
 
-nav {
-  display: flex;
-  gap: 28px;
-  font-size: 13px;
-}
+    nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-nav a:hover { color: var(--accent); }
+    .logo {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
 
-.container {
-  max-width: 1080px;
-  margin: auto;
-  padding: 100px 30px;
-}
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      list-style: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
 
-.hero { padding-top: 130px; padding-bottom: 90px; }
+    .nav-links a:hover {
+      color: white;
+    }
 
-.eyebrow {
-  color: var(--accent);
-  font: 700 11px 'Manrope', sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
+    /* Hero */
 
-h1 {
-  font: 600 clamp(42px, 7vw, 72px)/1.2 'Manrope', sans-serif;
-  letter-spacing: -3px;
-  margin: 0 0 20px;
-}
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 110px 0 120px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 85% 30%, rgba(74, 105, 145, 0.18), transparent 42%);
+    }
 
-.korean-name {
-  font: 400 0.5em 'Noto Sans KR', sans-serif;
-  letter-spacing: -1px;
-  white-space: nowrap;
-}
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
 
-.subtitle {
-  color: var(--accent);
-  font: 600 13px 'Manrope', sans-serif;
-  letter-spacing: 1px;
-}
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 86px);
+      line-height: 1.12;
+      letter-spacing: -3px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
 
-.intro {
-  max-width: 650px;
-  margin-top: 30px;
-  color: #656a62;
-  font-size: 15px;
-}
+    .hero .korean-name {
+      font-size: 24px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
 
-.hero-tags {
-  display: flex;
-  gap: 25px;
-  flex-wrap: wrap;
-  margin-top: 90px;
-  color: var(--muted);
-  font: 600 10px 'Manrope', sans-serif;
-  letter-spacing: 1px;
-}
+    .hero-description {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.9;
+    }
 
-section:not(.hero) {
-  border-top: 1px solid var(--line);
-}
+    .hero-meta {
+      margin-top: 42px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-.section-grid {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 80px;
-}
+    .hero-meta span {
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
 
-h2 {
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: -1.5px;
-  margin: 0;
-}
+    /* Common sections */
 
-.section-content {
-  color: #656a62;
-  font-size: 14px;
-}
+    section {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--line);
+    }
 
-.section-content .lead {
-  color: var(--text);
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.7;
-}
+    .section-label {
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
 
-.timeline {
-  margin-top: 45px;
-  border-top: 1px solid var(--line);
-}
+    .section-title {
+      font-size: clamp(28px, 4vw, 38px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 48px;
+    }
 
-.timeline-item {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 30px;
-  padding: 30px 0;
-  border-bottom: 1px solid var(--line);
-}
+    /* About */
 
-.period {
-  color: var(--muted);
-  font: 600 12px 'Manrope', sans-serif;
-}
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 70px;
+    }
 
-.timeline-item h3 {
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0 0 5px;
-}
+    .about-heading {
+      font-size: 25px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
 
-.organization {
-  color: var(--accent);
-  font-size: 13px;
-  margin-bottom: 10px;
-}
+    .about-text {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 2;
+    }
 
-.description {
-  color: #686d65;
-  font-size: 13px;
-  margin: 0;
-}
+    .about-text p + p {
+      margin-top: 18px;
+    }
 
-.focus-list {
-  border-top: 1px solid var(--line);
-}
+    .profile-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 35px;
+    }
 
-.focus-item {
-  display: flex;
-  gap: 25px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-}
+    .info-item {
+      padding: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
 
-.focus-item span {
-  color: var(--accent);
-  font: 600 12px 'Manrope', sans-serif;
-}
+    .info-label {
+      color: var(--subtle);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
 
-.focus-item strong {
-  font-size: 16px;
-  font-weight: 500;
-}
+    .info-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
 
-.contact h2 {
-  font-size: 48px;
-}
+    /* Education & Experience */
 
-.contact p {
-  color: var(--muted);
-  font-size: 14px;
-}
+    .timeline {
+      border-top: 1px solid var(--line);
+    }
 
-footer {
-  max-width: 1080px;
-  margin: auto;
-  padding: 25px 30px 35px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font: 11px 'Manrope', sans-serif;
-}
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 35px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
 
-@media (max-width: 700px) {
-  header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 20px;
-  }
+    .timeline-date {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
 
-  nav {
-    gap: 17px;
-    flex-wrap: wrap;
-  }
+    .timeline-content h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
 
-  .container { padding: 70px 25px; }
-  .hero { padding-top: 90px; }
+    .timeline-content .organization {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
 
-  .section-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
+    .timeline-content p {
+      color: var(--subtle);
+      font-size: 13px;
+      line-height: 1.8;
+    }
 
-  .timeline-item {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
+    .timeline-content .thesis {
+      color: var(--muted);
+      margin-top: 8px;
+    }
 
-  .contact h2 { font-size: 36px; }
+    /* Research */
 
-  footer {
-    flex-direction: column;
-    gap: 10px;
-  }
-}
-</style>
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .research-card {
+      padding: 32px;
+      min-height: 210px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: background 0.25s, transform 0.25s;
+    }
+
+    .research-card:hover {
+      background: var(--surface-light);
+      transform: translateY(-4px);
+    }
+
+    .research-number {
+      color: var(--subtle);
+      font-size: 11px;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+    }
+
+    .research-card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .research-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* Contact */
+
+    .contact-box {
+      padding: 48px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .contact-box h3 {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-note {
+      margin-top: 22px;
+      color: var(--subtle);
+      font-size: 12px;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 30px 0;
+      color: var(--subtle);
+      font-size: 11px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 700px) {
+      .container {
+        width: 88%;
+      }
+
+      nav {
+        min-height: 68px;
+      }
+
+      .logo {
+        font-size: 15px;
+      }
+
+      .nav-links {
+        gap: 14px;
+        font-size: 10px;
+      }
+
+      .hero {
+        min-height: 560px;
+        padding: 90px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      section {
+        padding: 75px 0;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .research-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-info {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 30px 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-links {
+        gap: 9px;
+        font-size: 9px;
+      }
+
+      .logo {
+        font-size: 13px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <a href="#home" class="logo">KIM SEYOON<span>.</span></a>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#focus">Focus</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main>
-
-  <div class="container hero" id="home">
-    <p class="eyebrow">PROFESSIONAL PORTFOLIO</p>
-
-    <h1>
-      Kim Seyoon
-      <span class="korean-name">(김세윤)</span>
-    </h1>
-
-    <p class="subtitle">
-      YOUTH DEVELOPMENT · EDUCATION · RESEARCH
-    </p>
-
-    <p class="intro">
-      청소년 분야의 현장 경험과 교육학적 연구를 바탕으로
-      청소년의 성장, 교육적 실천, 전문성 개발을 탐구합니다.
-    </p>
-
-    <div class="hero-tags">
-      <span>YOUTH DEVELOPMENT</span>
-      <span>EDUCATION</span>
-      <span>PROFESSIONAL PRACTICE</span>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">KIM SEYOON.</a>
+        <ul class="nav-links">
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#experience">EXPERIENCE</a></li>
+          <li><a href="#research">RESEARCH</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <section class="container section-grid" id="about">
-    <div>
-      <p class="eyebrow">01 / ABOUT</p>
-      <h2>About</h2>
-    </div>
+  <main>
 
-    <div class="section-content">
-      <p class="lead">
-        청소년 현장 경험을 토대로 청소년지도와 교육의 전문성을 연구합니다.
-      </p>
-
-      <p>
-        명지대학교 일반대학원 청소년지도학과 박사과정에서
-        청소년지도사의 전문직 정체성과 양성과정의 교육적 특성을
-        연구하고 있습니다.
-      </p>
-
-      <p>
-        학교 밖 청소년의 성장과 적응, 청소년지도 현장의 실천,
-        국제 문화교류 및 교육봉사 경험을 바탕으로
-        청소년의 주체적인 성장과 교육적 환경에 관심을 두고 있습니다.
-      </p>
-    </div>
-  </section>
-
-  <section class="container" id="experience">
-    <div>
-      <p class="eyebrow">02 / EXPERIENCE & ACTIVITIES</p>
-      <h2>Experience</h2>
-    </div>
-
-    <div class="timeline">
-
-      <article class="timeline-item">
-        <div class="period">SEP. 2025 — FEB. 2026</div>
-        <div>
-          <h3>Cultural Exchange & Educational Volunteering</h3>
-          <p class="organization">Indonesia · NGO Program</p>
-          <p class="description">
-            NGO 단체를 통한 인도네시아 문화교류 및 교육봉사 활동
-          </p>
+    <!-- Hero -->
+    <div class="hero" id="home">
+      <div class="container">
+        <div class="eyebrow">
+          Youth Development · Education · Research
         </div>
-      </article>
 
-      <article class="timeline-item">
-        <div class="period">MAR. 2025 — PRESENT</div>
-        <div>
-          <h3>Ph.D. Program</h3>
-          <p class="organization">Myongji University · Graduate School</p>
-          <p class="description">
-            청소년지도사의 시그니처 페다고지 및 전문직 정체성 형성에 관한 학술 연구
-          </p>
+        <h1>Kim Seyoon</h1>
+        <div class="korean-name">김세윤</div>
+
+        <p class="hero-description">
+          Researcher in Youth Development and Education.<br>
+          Exploring professional identity, youth development,
+          and educational practices through research and field experience.
+        </p>
+
+        <div class="hero-meta">
+          <span>PH.D. CANDIDATE</span>
+          <span>MYONGJI UNIVERSITY</span>
+          <span>SEOUL, SOUTH KOREA</span>
         </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="period">MAR. 2023 — FEB. 2025</div>
-        <div>
-          <h3>Master's Degree</h3>
-          <p class="organization">Myongji University · Graduate School</p>
-          <p class="description">
-            학위논문: 「학교 밖 청소년의 자기주도적 성장과 적응 과정에 관한 연구」
-          </p>
-        </div>
-      </article>
-
-      <article class="timeline-item">
-        <div class="period">JUL. 2022 — MAR. 2023</div>
-        <div>
-          <h3>Seoul Yongsan Temporary Youth Shelter</h3>
-          <p class="organization">Professional Experience</p>
-          <p class="description">
-            청소년 현장 근무 경험
-          </p>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <section class="container section-grid" id="focus">
-    <div>
-      <p class="eyebrow">03 / AREAS OF FOCUS</p>
-      <h2>Research & Focus</h2>
-    </div>
-
-    <div class="focus-list">
-      <div class="focus-item">
-        <span>01</span>
-        <strong>청소년지도 및 청소년 활동</strong>
-      </div>
-
-      <div class="focus-item">
-        <span>02</span>
-        <strong>학교 밖 청소년의 성장과 적응</strong>
-      </div>
-
-      <div class="focus-item">
-        <span>03</span>
-        <strong>청소년지도사의 전문성 및 정체성</strong>
-      </div>
-
-      <div class="focus-item">
-        <span>04</span>
-        <strong>청소년 교육과 국제 문화교류</strong>
       </div>
     </div>
-  </section>
 
-  <section class="container contact" id="contact">
-    <p class="eyebrow">04 / CONTACT</p>
-    <h2>Contact</h2>
-    <p>
-      Professional collaboration and academic inquiries.
-    </p>
-    <p>이메일 주소는 공개 여부를 결정한 후 추가할 예정입니다.</p>
-  </section>
+    <!-- About -->
+    <section id="about">
+      <div class="container">
+        <div class="section-label">01 / ABOUT</div>
+        <h2 class="section-title">About Me</h2>
 
-</main>
+        <div class="about-grid">
+          <div class="about-heading">
+            Understanding youth<br>
+            through education,<br>
+            research, and practice.
+          </div>
 
-<footer>
-  <span>© 2026 KIM SEYOON (김세윤)</span>
-  <span>Professional Portfolio</span>
-</footer>
+          <div class="about-text">
+            <p>
+              김세윤은 명지대학교 일반대학원 청소년지도학과
+              박사과정에서 청소년교육과 청소년지도사의 전문성에
+              관해 연구하고 있다.
+            </p>
+
+            <p>
+              청소년의 성장과 적응, 청소년지도사의 전문직 정체성,
+              청소년지도사 양성과정의 교육적 특성에 관심을 두고
+              연구와 현장 경험을 연결하고자 한다.
+            </p>
+
+            <p>
+              청소년을 이해하고 지원하는 교육적 실천이
+              어떠한 전문성과 윤리를 바탕으로 이루어지는지 탐색한다.
+            </p>
+
+            <div class="profile-info">
+              <div class="info-item">
+                <div class="info-label">CURRENT POSITION</div>
+                <div class="info-value">Ph.D. Candidate</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">AFFILIATION</div>
+                <div class="info-value">Myongji University</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">FIELD</div>
+                <div class="info-value">Youth Development</div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-label">ACADEMIC INTEREST</div>
+                <div class="info-value">Youth Education</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-label">02 / BACKGROUND</div>
+        <h2 class="section-title">Education & Experience</h2>
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-date">MAR. 2025 — PRESENT</div>
+            <div class="timeline-content">
+              <h3>Ph.D. Program in Youth Development</h3>
+              <div class="organization">
+                Myongji University · Graduate School
+              </div>
+              <p>
+                Research on youth worker education,
+                professional identity, and signature pedagogy.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">SEP. 2025 — FEB. 2026</div>
+            <div class="timeline-content">
+              <h3>International Cultural Exchange & Educational Volunteering</h3>
+              <div class="organization">
+                Indonesia · NGO Program
+              </div>
+              <p>
+                Participated in international cultural exchange
+                and educational volunteering activities.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">MAR. 2023 — FEB. 2025</div>
+            <div class="timeline-content">
+              <h3>M.A. in Youth Development</h3>
+              <div class="organization">
+                Myongji University · Graduate School
+              </div>
+              <p>Master's Thesis</p>
+              <p class="thesis">
+                「학교 밖 청소년의 자기주도적 성장과 적응 과정에 관한 연구」
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">JUL. 2022 — MAR. 2023</div>
+            <div class="timeline-content">
+              <h3>Youth Worker</h3>
+              <div class="organization">
+                Seoul Yongsan Temporary Youth Shelter
+              </div>
+              <p>
+                Professional experience in a youth shelter setting.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research">
+      <div class="container">
+        <div class="section-label">03 / ACADEMIC INTERESTS</div>
+        <h2 class="section-title">Research Interests</h2>
+
+        <div class="research-grid">
+
+          <div class="research-card">
+            <div class="research-number">RESEARCH AREA 01</div>
+            <h3>Youth Development</h3>
+            <p>
+              청소년의 발달과 성장, 자기주도성,
+              사회적 적응 및 교육적 경험에 관한 연구
+            </p>
+          </div>
+
+          <div class="research-card">
+            <div class="research-number">RESEARCH AREA 02</div>
+            <h3>Professional Identity</h3>
+            <p>
+              청소년지도사의 전문직 정체성,
+              전문직 사회화 및 직업윤리 형성에 관한 연구
+            </p>
+          </div>
+
+          <div class="research-card">
+            <div class="research-number">RESEARCH AREA 03</div>
+            <h3>Youth Worker Education</h3>
+            <p>
+              청소년지도사 양성과정, 시그니처 페다고지,
+              전문성 개발 및 실천 중심 교육에 관한 연구
+            </p>
+          </div>
+
+          <div class="research-card">
+            <div class="research-number">RESEARCH AREA 04</div>
+            <h3>Youth & Society</h3>
+            <p>
+              다문화 배경 청소년, 학교 밖 청소년,
+              청소년 참여와 디지털 환경에 관한 연구
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-label">04 / CONTACT</div>
+        <h2 class="section-title">Get in Touch</h2>
+
+        <div class="contact-box">
+          <h3>Let's Connect.</h3>
+          <p>
+            For academic exchange, research collaboration,
+            and professional inquiries.
+          </p>
+          <div class="contact-note">
+            Contact information will be updated.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 KIM SEYOON (김세윤)</div>
+      <div>YOUTH DEVELOPMENT · EDUCATION · RESEARCH</div>
+    </div>
+  </footer>
 
 </body>
 </html>
