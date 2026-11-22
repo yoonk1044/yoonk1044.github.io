@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kim Seyoon (김세윤) - Professional Portfolio">
+<title>Kim Seyoon | Professional Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg: #fafaf8;
+  --text: #252722;
+  --muted: #777b74;
+  --line: #e4e5df;
+  --accent: #315b4c;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.8;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  max-width: 1080px;
+  margin: auto;
+  padding: 25px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font: 800 16px 'Manrope', sans-serif;
+  letter-spacing: 1px;
+}
+
+.logo span { color: var(--accent); }
+
+nav {
+  display: flex;
+  gap: 28px;
+  font-size: 13px;
+}
+
+nav a:hover { color: var(--accent); }
+
+.container {
+  max-width: 1080px;
+  margin: auto;
+  padding: 100px 30px;
+}
+
+.hero { padding-top: 130px; padding-bottom: 90px; }
+
+.eyebrow {
+  color: var(--accent);
+  font: 700 11px 'Manrope', sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font: 600 clamp(42px, 7vw, 72px)/1.2 'Manrope', sans-serif;
+  letter-spacing: -3px;
+  margin: 0 0 20px;
+}
+
+.korean-name {
+  font: 400 0.5em 'Noto Sans KR', sans-serif;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.subtitle {
+  color: var(--accent);
+  font: 600 13px 'Manrope', sans-serif;
+  letter-spacing: 1px;
+}
+
+.intro {
+  max-width: 650px;
+  margin-top: 30px;
+  color: #656a62;
+  font-size: 15px;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 90px;
+  color: var(--muted);
+  font: 600 10px 'Manrope', sans-serif;
+  letter-spacing: 1px;
+}
+
+section:not(.hero) {
+  border-top: 1px solid var(--line);
+}
+
+.section-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 80px;
+}
+
+h2 {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.section-content {
+  color: #656a62;
+  font-size: 14px;
+}
+
+.section-content .lead {
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.timeline {
+  margin-top: 45px;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 30px;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.period {
+  color: var(--muted);
+  font: 600 12px 'Manrope', sans-serif;
+}
+
+.timeline-item h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.organization {
+  color: var(--accent);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #686d65;
+  font-size: 13px;
+  margin: 0;
+}
+
+.focus-list {
+  border-top: 1px solid var(--line);
+}
+
+.focus-item {
+  display: flex;
+  gap: 25px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.focus-item span {
+  color: var(--accent);
+  font: 600 12px 'Manrope', sans-serif;
+}
+
+.focus-item strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.contact h2 {
+  font-size: 48px;
+}
+
+.contact p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+footer {
+  max-width: 1080px;
+  margin: auto;
+  padding: 25px 30px 35px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 11px 'Manrope', sans-serif;
+}
+
+@media (max-width: 700px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    gap: 17px;
+    flex-wrap: wrap;
+  }
+
+  .container { padding: 70px 25px; }
+  .hero { padding-top: 90px; }
+
+  .section-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .contact h2 { font-size: 36px; }
+
+  footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">KIM SEYOON<span>.</span></a>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#focus">Focus</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="container hero" id="home">
+    <p class="eyebrow">PROFESSIONAL PORTFOLIO</p>
+
+    <h1>
+      Kim Seyoon
+      <span class="korean-name">(김세윤)</span>
+    </h1>
+
+    <p class="subtitle">
+      YOUTH DEVELOPMENT · EDUCATION · RESEARCH
+    </p>
+
+    <p class="intro">
+      청소년 분야의 현장 경험과 교육학적 연구를 바탕으로
+      청소년의 성장, 교육적 실천, 전문성 개발을 탐구합니다.
+    </p>
+
+    <div class="hero-tags">
+      <span>YOUTH DEVELOPMENT</span>
+      <span>EDUCATION</span>
+      <span>PROFESSIONAL PRACTICE</span>
+    </div>
+  </div>
+
+  <section class="container section-grid" id="about">
+    <div>
+      <p class="eyebrow">01 / ABOUT</p>
+      <h2>About</h2>
+    </div>
+
+    <div class="section-content">
+      <p class="lead">
+        청소년 현장 경험을 토대로 청소년지도와 교육의 전문성을 연구합니다.
+      </p>
+
+      <p>
+        명지대학교 일반대학원 청소년지도학과 박사과정에서
+        청소년지도사의 전문직 정체성과 양성과정의 교육적 특성을
+        연구하고 있습니다.
+      </p>
+
+      <p>
+        학교 밖 청소년의 성장과 적응, 청소년지도 현장의 실천,
+        국제 문화교류 및 교육봉사 경험을 바탕으로
+        청소년의 주체적인 성장과 교육적 환경에 관심을 두고 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <section class="container" id="experience">
+    <div>
+      <p class="eyebrow">02 / EXPERIENCE & ACTIVITIES</p>
+      <h2>Experience</h2>
+    </div>
+
+    <div class="timeline">
+
+      <article class="timeline-item">
+        <div class="period">SEP. 2025 — FEB. 2026</div>
+        <div>
+          <h3>Cultural Exchange & Educational Volunteering</h3>
+          <p class="organization">Indonesia · NGO Program</p>
+          <p class="description">
+            NGO 단체를 통한 인도네시아 문화교류 및 교육봉사 활동
+          </p>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="period">MAR. 2025 — PRESENT</div>
+        <div>
+          <h3>Ph.D. Program</h3>
+          <p class="organization">Myongji University · Graduate School</p>
+          <p class="description">
+            청소년지도사의 시그니처 페다고지 및 전문직 정체성 형성에 관한 학술 연구
+          </p>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="period">MAR. 2023 — FEB. 2025</div>
+        <div>
+          <h3>Master's Degree</h3>
+          <p class="organization">Myongji University · Graduate School</p>
+          <p class="description">
+            학위논문: 「학교 밖 청소년의 자기주도적 성장과 적응 과정에 관한 연구」
+          </p>
+        </div>
+      </article>
+
+      <article class="timeline-item">
+        <div class="period">JUL. 2022 — MAR. 2023</div>
+        <div>
+          <h3>Seoul Yongsan Temporary Youth Shelter</h3>
+          <p class="organization">Professional Experience</p>
+          <p class="description">
+            청소년 현장 근무 경험
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="container section-grid" id="focus">
+    <div>
+      <p class="eyebrow">03 / AREAS OF FOCUS</p>
+      <h2>Research & Focus</h2>
+    </div>
+
+    <div class="focus-list">
+      <div class="focus-item">
+        <span>01</span>
+        <strong>청소년지도 및 청소년 활동</strong>
+      </div>
+
+      <div class="focus-item">
+        <span>02</span>
+        <strong>학교 밖 청소년의 성장과 적응</strong>
+      </div>
+
+      <div class="focus-item">
+        <span>03</span>
+        <strong>청소년지도사의 전문성 및 정체성</strong>
+      </div>
+
+      <div class="focus-item">
+        <span>04</span>
+        <strong>청소년 교육과 국제 문화교류</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="container contact" id="contact">
+    <p class="eyebrow">04 / CONTACT</p>
+    <h2>Contact</h2>
+    <p>
+      Professional collaboration and academic inquiries.
+    </p>
+    <p>이메일 주소는 공개 여부를 결정한 후 추가할 예정입니다.</p>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 KIM SEYOON (김세윤)</span>
+  <span>Professional Portfolio</span>
+</footer>
+
+</body>
+</html>
